@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react'; // Added useState
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import handleClick from '../utils/handlers';
-import cinnamonSticksImage from '../assets/cinnamon-stick.png'; // fixed: correct filename/path
-
 const Hero = () => {
   // State to store the calculated scroll position for parallax
   const [scrollPosition, setScrollPosition] = useState(0); 
@@ -32,10 +30,8 @@ const Hero = () => {
 
   return (
     <header style={{
-      height: '100vh',
-      backgroundImage: 'linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.2)), url("https://cdn.pixabay.com/photo/2014/10/23/16/50/cocoa-beans-499970_1280.jpg")',
-      backgroundSize: '130%', 
-      backgroundPosition: 'top 30% right 10%', 
+      height: '99vh',
+      
       display: 'flex', 
       alignItems: 'center', 
       padding: '0 5%',
@@ -63,7 +59,7 @@ const Hero = () => {
       {/* NEW: Animated Cinnamon Image with Parallax */}
       <img 
         // 🚨 FIX 2: استخدمي متغير الـ import مباشرة هنا
-        src={cinnamonSticksImage} 
+        src="https://res.cloudinary.com/doahplxvl/image/upload/v1763845184/cinnamon-stick_vfnye3.png"
         alt="Cinnamon Sticks for parallax effect"
         style={{
           position: 'absolute',

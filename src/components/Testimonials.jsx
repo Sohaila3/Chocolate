@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaQuoteLeft } from 'react-icons/fa';
 // استيراد الفيديو مباشرة هنا
-import REEL_VIDEO_URL from '../assets/chocolate-cookies.mp4'; 
+
 
 const ReviewCard = ({ name, text }) => (
   <div style={{ background: '#1a1a1a', padding: '40px', borderLeft: '4px solid var(--primary-pop)' }} data-aos="fade-up">
@@ -41,7 +41,7 @@ const Testimonials = () => {
                 loop 
                 muted 
                 playsInline 
-                src={REEL_VIDEO_URL}
+                src="https://res.cloudinary.com/doahplxvl/video/upload/v1763845203/chocolate-cookies_omsohe.mp4"
                 style={{
                     width: '100%',
                     height: '100%',

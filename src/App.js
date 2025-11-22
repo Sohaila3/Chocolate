@@ -15,7 +15,6 @@ import Testimonials from './components/Testimonials'; // NEW
 import Reservation from './components/Reservation';   // NEW
 import Stats from './components/Stats';
 import Footer from './components/Footer';
-import VideoReelDivider from './components/VideoReelDivider'; // NEW
 
 function App() {
   useEffect(() => {

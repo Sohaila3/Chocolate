@@ -156,18 +156,6 @@ input:focus, textarea:focus {
   z-index: 2; 
 }
 
-
-/* تنسيقات VideoReelDivider */
-.video-reel-divider {
-    height: 400px; 
-    width: 100%;
-    position: relative; 
-    overflow: hidden; 
-    margin-bottom: -150px; 
-    z-index: 10; 
-}
-
-
 .section-padding {
     position: relative;
     z-index: 5; 

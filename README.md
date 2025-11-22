@@ -19,7 +19,7 @@ Key files
 - `src/App.js` — main app layout and routing (if any)
 - `src/components/Hero.jsx` — top hero section with parallax cinnamon image
 - `src/components/BigBanner.jsx` — large banner with background video
-- `src/components/VideoReelDivider.jsx` — small vertical video reel component
+<!-- VideoReelDivider component was removed -->
 - `src/components/Navbar.jsx` — navigation and scroll handling
 - `src/components/*` — other presentational components (Features, Footer, Testimonials, etc.)
 - `src/assets/` — images and videos used in the site (e.g., `chocolate-cookies.mp4`, `choclate-milk.mp4`, `cinnamon-stick.png`)

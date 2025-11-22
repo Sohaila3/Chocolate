@@ -1,6 +1,6 @@
 import React from 'react';
 import handleClick from '../utils/handlers';
-import choclateMilk from '../assets/choclate-milk.mp4';
+
 
 const BigBanner = () => (
   <section className="big-banner-video-container" style={{
@@ -21,7 +21,7 @@ const BigBanner = () => (
       playsInline 
       className="banner-video-background"
     >
-      <source src={choclateMilk} type="video/mp4" />
+      <source src="https://res.cloudinary.com/doahplxvl/video/upload/v1763846001/choclate-milk_f1q8tn.mp4" type="video/mp4" />
       Your browser does not support the video tag.
     </video>
 

@@ -21,3 +21,9 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+/src/assets/*.mp4
+/src/assets/*.mov
+/src/assets/*.avi
+/public/favicon.ico
+/src/assets/cinnamon-stick.png
