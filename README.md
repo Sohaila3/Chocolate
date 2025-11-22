@@ -22,7 +22,7 @@ Key files
 <!-- VideoReelDivider component was removed -->
 - `src/components/Navbar.jsx` — navigation and scroll handling
 - `src/components/*` — other presentational components (Features, Footer, Testimonials, etc.)
-- `src/assets/` — images and videos used in the site (e.g., `chocolate-cookies.mp4`, `choclate-milk.mp4`, `cinnamon-stick.png`)
+- `src/assets/` — (removed) previously used local images and videos. Media is now hosted on Cloudinary and components reference those URLs directly.
 
 How to run (quick)
 
@@ -50,7 +50,7 @@ npm run build
 
 Notes for maintainers
 
-- Assets are stored in `src/assets/` and imported directly into components. Filenames are case-sensitive — keep that in mind when updating assets.
+- Assets are hosted on Cloudinary and components reference Cloudinary URLs (no local media in `src/assets/`). If you need to update an asset, replace the Cloudinary URL in the relevant component.
 - The project uses AOS for scroll animations; the `aos` package is initialized in components that need it.
 - There are a few ESLint warnings about missing React hook dependencies (e.g., `handleScroll` in `Navbar.jsx`). They do not stop the build but should be addressed for correctness.
 
