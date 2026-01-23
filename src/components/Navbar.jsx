@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { FaShoppingCart, FaPhoneAlt, FaMapMarkerAlt, FaBars } from 'react-icons/fa';
+import { FaShoppingCart, FaPhoneAlt, FaMapMarkerAlt, FaBars, FaTimes } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 import handleClick from '../utils/handlers'; 
 
 const Navbar = () => {
   const [isNavbarVisible, setIsNavbarVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleScroll = () => {
     if (window.scrollY < 120) { 
@@ -66,24 +68,42 @@ const Navbar = () => {
         transition: 'none'
       }}>
         {/* Logo */}
-        <a href="/" onClick={handleClick} className="title-font" style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-white)', textDecoration: 'none', transition: 'none' }}>
+        <Link to="/" className="title-font" style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-white)', textDecoration: 'none', transition: 'none' }}>
           CHOCO<span className="text-pop">LATE</span>
-        </a>
+        </Link>
         
         {/* Menu Items */}
         <ul style={{ display: 'flex', gap: '25px', listStyle: 'none', fontWeight: 'bold', alignItems: 'center' }} className="desktop-only">
-          <li style={{ color: 'var(--primary-pop)', cursor: 'pointer' }} onClick={handleClick}>HOME</li>
-          <li style={{ cursor: 'pointer' }} onClick={handleClick}>MENU</li>
-          <li style={{ cursor: 'pointer' }} onClick={handleClick}>OFFERS</li>
-          <li style={{ cursor: 'pointer' }} onClick={handleClick}>CONTACT</li>
+          <li style={{ color: 'var(--primary-pop)', cursor: 'pointer' }}><Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>HOME</Link></li>
+          <li style={{ cursor: 'pointer' }}><Link to="/menu" style={{ color: 'inherit', textDecoration: 'none' }}>MENU</Link></li>
+          <li style={{ cursor: 'pointer' }}><Link to="/offers" style={{ color: 'inherit', textDecoration: 'none' }}>OFFERS</Link></li>
+          <li style={{ cursor: 'pointer' }}><Link to="/contact" style={{ color: 'inherit', textDecoration: 'none' }}>CONTACT</Link></li>
           
           {/* تصغير أيقونة السلة */}
           <FaShoppingCart size={20} className="text-pop" style={{ cursor: 'pointer' }} onClick={handleClick} />
         </ul>
         
         {/* تصغير أيقونة القائمة الجانبية */}
-        <FaBars size={22} color="var(--text-white)" style={{ cursor: 'pointer' }} onClick={handleClick} className="mobile-only" />
+        <FaBars size={22} color="var(--text-white)" style={{ cursor: 'pointer' }} onClick={() => setMobileOpen(true)} className="mobile-only" />
       </div>
+
+      {/* Mobile menu overlay */}
+      <div className={`mobile-menu-backdrop ${mobileOpen ? 'open' : ''}`} onClick={() => setMobileOpen(false)} />
+      <aside className={`mobile-menu ${mobileOpen ? 'open' : ''}`} aria-hidden={!mobileOpen}>
+        <button className="mobile-close" onClick={() => setMobileOpen(false)} aria-label="Close menu"><FaTimes size={20} /></button>
+        <nav style={{ padding: '30px 20px' }}>
+          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '18px', padding: 0 }}>
+            <li><Link to="/" onClick={() => setMobileOpen(false)} style={{ color: 'var(--text-white)', textDecoration: 'none', fontWeight: '700' }}>HOME</Link></li>
+            <li><Link to="/menu" onClick={() => setMobileOpen(false)} style={{ color: 'var(--text-white)', textDecoration: 'none', fontWeight: '700' }}>MENU</Link></li>
+            <li><Link to="/offers" onClick={() => setMobileOpen(false)} style={{ color: 'var(--text-white)', textDecoration: 'none', fontWeight: '700' }}>OFFERS</Link></li>
+            <li><Link to="/contact" onClick={() => setMobileOpen(false)} style={{ color: 'var(--text-white)', textDecoration: 'none', fontWeight: '700' }}>CONTACT</Link></li>
+          </ul>
+
+          <div style={{ marginTop: 30 }}>
+            <button onClick={handleClick} className="btn-pop" style={{ padding: '10px 18px', fontSize: 14 }}>RESERVATION</button>
+          </div>
+        </nav>
+      </aside>
     </nav>
   );
 };

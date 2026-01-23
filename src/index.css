@@ -160,3 +160,78 @@ input:focus, textarea:focus {
     position: relative;
     z-index: 5; 
 }
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .section-padding { padding: 60px 5%; }
+  .btn-pop { padding: 12px 28px; font-size: 16px; }
+  .big-banner-video-container { padding: 60px 4%; }
+  .banner-video-background { display: none; }
+}
+
+/* Navbar responsive helpers */
+.desktop-only { display: flex; }
+.mobile-only { display: none; }
+
+@media (max-width: 768px) {
+  .desktop-only { display: none !important; }
+  .mobile-only { display: inline-flex !important; }
+
+  .main-navbar .top-bar { padding: 8px 16px; font-size: 12px; }
+  .main-navbar > div { padding: 10px 16px; }
+  .main-navbar .title-font { font-size: 20px; }
+
+  /* Menu grid becomes single column on small screens */
+  .menu-item img { height: 250px !important; }
+  .menu-item { overflow: hidden; }
+
+  /* Make sections more compact on mobile */
+  h1.title-font { font-size: 2.2rem !important; }
+  h2.title-font { font-size: 1.6rem !important; }
+}
+
+/* Accessibility: ensure interactive elements are tappable */
+.btn-pop, .play-btn { touch-action: manipulation; }
+
+/* Mobile menu (drawer) styles */
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.0);
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.25s ease;
+  z-index: 190;
+}
+.mobile-menu-backdrop.open {
+  background: rgba(0,0,0,0.45);
+  visibility: visible;
+  opacity: 1;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100vh;
+  background: linear-gradient(180deg, var(--bg-card), var(--bg-dark));
+  transform: translateX(110%);
+  transition: transform 0.28s cubic-bezier(.2,.9,.2,1);
+  z-index: 200;
+  box-shadow: -8px 0 24px rgba(0,0,0,0.6);
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu .mobile-close {
+  background: transparent;
+  border: none;
+  color: var(--text-white);
+  padding: 14px;
+  cursor: pointer;
+  font-size: 18px;
+}
+.mobile-menu nav ul li { font-size: 18px; }
+
+@media (min-width: 769px) {
+  .mobile-menu, .mobile-menu-backdrop { display: none; }
+}
